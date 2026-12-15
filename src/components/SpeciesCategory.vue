@@ -1,7 +1,7 @@
 <template>
 <b-container fluid class="h-100 bg-light overflow-auto" id="specieslist">
   <b-row class="h-100">
-    <b-col class="h-100 col-xs-12 md-9 col-lg-9 d-flex flex-column py-2">
+    <b-col class="h-100 d-flex flex-column py-2">
        <b-card v-if="filtered_name">
         <b-card-body>
           <h3> {{ filtered_name }} ({{ filtered_list.length }})</h3>
@@ -18,18 +18,16 @@
             >
               <div class="species-tile-img">
                 <img
-                  v-if="showIframes"
                   :src="'https://birdalbum.com/img/t/' + lowerName(sp.english_name) + '.webp?v=db557466'"
                 >
               </div>
               <div class="species-tile-name">{{ sp.english_name }}</div>
               <div class="species-tile-sci">{{ sp.scientific_name }}</div>
               <div class="species-tile-badges">
-                EC : 
+                EC :
                 <span v-if="sp.category && badgeEC(sp)" class="ebirdBadge" :class="badgeEC(sp).cls">
                   <span class="Badge-label">{{ badgeEC(sp).label }}</span>
-                </span>
-                / mundo : 
+                </span> / mundo :
                 <span class="ebirdBadge" :class="badgeWorld(sp).cls">
                   <span class="Badge-label">{{ badgeWorld(sp).label }}</span>
                 </span>
@@ -41,19 +39,19 @@
           <b-modal
             id="species-detail"
             v-model="showDetail"
-            size="lg"
+            size="md"
             centered
             scrollable
             hide-footer
-            dialog-class="species-modal"
             :title="selected ? selected.spanish_name : ''"
           >
             <div v-if="selected">
-              
              <p class="mb-1">
                   <b-link :href="selected.species_code + '/EC'" target="_blank">{{ selected.english_name }}</b-link>  <i>{{ selected.scientific_name }}</i>                
               </p>
-              <div v-if="selected.notes" v-html="selected.notes" class="mb-2"></div>
+              <div v-if="selected.notes" class="mb-2">
+                <b>Nota</b> : {{selected.notes}} 
+              </div>
               <p class="mb-2">
                 EC :
                 <span v-if="badgeEC(selected)" class="ebirdBadge" :class="badgeEC(selected).cls">
@@ -64,15 +62,14 @@
                   <span class="Badge-label">{{ badgeWorld(selected).label }}</span>
                 </span>
               </p>
-              <p class="mb-2">
-                <div v-if="!selected.ebird_picture">No hay imágenes</div>
-                <iframe
-                  v-else
-                  :src="selected.ebird_picture + '/embed'"
-                  class="detail-iframe"
-                  frameborder="0"
-                  allowfullscreen></iframe>
-              </p>
+              <div v-if="!selected.ebird_picture">No hay imágenes</div>
+              <iframe
+                v-else
+                :src="selected.ebird_picture + '/embed'"
+                class="detail-iframe"
+                frameborder="0"
+                allowfullscreen
+              ></iframe>
             </div>
           </b-modal>
 
@@ -89,13 +86,12 @@
       <b-card fluid class="h-100 bg-light" v-if="!filtered_name">
         <h3>Lista roja de las aves del Ecuador</h3>
         Por favor, seleccione una categoría.<br />
-        <b-button squared v-b-toggle.sidebar-categories class="categories-button" v-show="show_categories_button">Ver categorías</b-button>
         <br />
-        <br />
-        Los datos provienen de :        
-<a href="https://avesconservacion.org/wp-content/uploads/2021/11/1-LR-lista_roja_avesEC.pdf" target="_blank"><img src="https://multimedia20stg.blob.core.windows.net/post/post1732post1732Lista%20roja-min.png" width="300px" /></a><br />Freile, J. F., T. Santander G., G. Jiménez-Uzcátegui, L. Carrasco, D. F. Cisneros-Heredia, E. A. Guevara, M. Sánchez-Nivicela y B. A. Tinoco. (2019). <b>Lista roja de las aves del Ecuador.</b> Ministerio del Ambiente, Aves y Conservación, Comité Ecuatoriano de Registros Ornitológicos, Fundación Charles Darwin, Universidad del Azuay, Red Aves Ecuador y Universidad San Francisco de Quito.<br />
-        Illustracions: <a href="https://birdalbum.com/">Bird Album</a>  (<a href="https://github.com/alchaincyf/huashu-bird-sticker">ver github</a>), CC BY 4.0<br />
-        Fotos : Macaulay Library. <br />
+        Los datos provienen de : 
+        <a href="https://avesconservacion.org/wp-content/uploads/2021/11/1-LR-lista_roja_avesEC.pdf" target="_blank"><img src="https://multimedia20stg.blob.core.windows.net/post/post1732post1732Lista%20roja-min.png" width="300px" /></a><br />Freile, J. F., T. Santander G., G. Jiménez-Uzcátegui, L. Carrasco, D. F. Cisneros-Heredia, E. A. Guevara, M. Sánchez-Nivicela y B. A. Tinoco. (2019). <b>Lista roja de las aves del Ecuador.</b><br /> Ministerio del Ambiente, Aves y Conservación, Comité Ecuatoriano de Registros Ornitológicos, Fundación Charles Darwin, Universidad del Azuay, Red Aves Ecuador y Universidad San Francisco de Quito.
+<br /><br />
+        Illustracions: <a href="https://birdalbum.com/" target="_blank">Bird Album</a>  (<a href="https://github.com/alchaincyf/huashu-bird-sticker" target="_blank">ver github</a>), CC BY 4.0<br />
+        Fotos : <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a><br /><br />
         No se incluyen especies de Preocupación Menor (LC) ni especies no evaluables (NE).
       </b-card>
     </b-col>
@@ -117,15 +113,12 @@ export default {
       currentPage: 1,
       selected: null,
       showDetail: false,
-      showIframes: true,  
-      show_categories_button:false,
     }
   },
   props: ['category', 'searchQuery'],
   computed: {
-    // 120 is divisible by both 3 and 4 columns, so the last row is never ragged
     perPage() {
-      return 120;
+      return 160;
     },
     pagedList() {
       const start = (this.currentPage - 1) * this.perPage;
@@ -168,7 +161,6 @@ export default {
           .filter((s) => s.category.includes(this.category.code))
         this.filtered_name = this.category.name;
       }
-      this.show_categories_button = false;
     },
     lowerName(name) {
 	    return name.toLowerCase()
@@ -188,22 +180,9 @@ export default {
     category: function(newVal, oldVal) { // watch it
       this.currentPage = 1;
       this.species_list_table();
-      this.showIframes = false;
-      this.$nextTick(() => {
-        this.showIframes = true;
-      });
     },
-    currentPage() {
-      this.showIframes = false;
-      this.$nextTick(() => {
-        this.showIframes = true;
-      });
-    }
   },
   mounted: function () {   
-    if (window.innerWidth <= 760){
-      this.show_categories_button = true;
-    }
   },
 
 };

@@ -3,6 +3,7 @@ import VuePapaParse from 'vue-papa-parse'
 import Vue, { createApp } from '@vue/compat';
 import App from './App.vue'
 import './assets/main.scss'
+import './assets/main-category-bar.scss'
 import './assets/main-mobile.scss'
 
 import 'bootstrap/dist/css/bootstrap.css';
