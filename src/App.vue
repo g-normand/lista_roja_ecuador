@@ -1,7 +1,6 @@
 <script setup>
 import { ref } from 'vue'
 import SpeciesCategory from './components/SpeciesCategory.vue'
-import FooterInfo from './components/FooterInfo.vue'
 import categories from "./assets/categories.json";
 import logo_guiguide from "./assets/logo_guiguide.png";
 import logo_zoziologie from "./assets/logo_zoziologie.svg";
@@ -51,7 +50,6 @@ const searchQuery = ref('')
   />
 
   <SpeciesCategory :category="current_category" :searchQuery="searchQuery" />
-  <FooterInfo />
 </template>
 
 <script>

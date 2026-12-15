@@ -230,3 +230,19 @@ html, body, .initial-content{
     border-color: darken(#c0392b, 15%);
   }
 }
+
+.modal-dialog.species-modal.modal-dialog-scrollable {
+  height: 80vh;            // fixed height: always 80% of the screen
+  max-height: 80vh;
+}
+
+.modal-dialog.species-modal.modal-dialog-scrollable .modal-content {
+  height: 100%;            // the content fills the dialog
+  max-height: 100%;
+}
+
+.detail-iframe {
+  width: 100%;
+  border: 0;
+  height:620px;
+}

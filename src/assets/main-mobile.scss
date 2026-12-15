@@ -1,0 +1,95 @@
+
+/* ===== SPECIES GRID — append to the end of main.scss ===== */
+.species-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); // phones: 3 per row
+  gap: 6px;
+}
+
+// wider phones, tablets, computers: 4 per row
+@media only screen and (min-width: 576px) {
+  .species-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+.species-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  cursor: pointer;
+  min-width: 0;
+
+  &:hover,
+  &:active,
+  &:focus-visible {
+    border-color: cadetblue;
+    outline: none;
+  }
+}
+
+.species-tile-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none; // let the click reach the tile, not the iframe
+  }
+}
+
+.species-tile-name {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+.species-tile-sci {
+  font-size: 9px;
+  font-style: italic;
+  color: #6c757d;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.species-tile-badges {
+  margin-top: 3px;
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  .ebirdBadge {
+    font-size: 9px;
+    padding: 0 0.4rem;
+  }
+}
+
+// a bit larger on computers
+@media only screen and (min-width: 768px) {
+  .species-tile { padding: 8px; }
+  .species-tile-name { font-size: 15px; margin-top: 6px; }
+  .species-tile-sci { font-size: 12px; }
+  .species-tile-badges {
+    margin-top: 6px;
+    .ebirdBadge { font-size: 12px; padding: 0.1rem 0.6rem; }
+  }
+}
+
+
+@media only screen and (max-width: 767px) {
+  #specieslist .card-body { padding: 0.5rem; }
+  #specieslist h3 { font-size: 1.2rem; }
+}
