@@ -19,6 +19,7 @@
               <div class="species-tile-img">
                 <img
                   :src="'https://birdalbum.com/img/t/' + lowerName(sp.english_name) + '.webp?v=db557466'"
+                  alt="No illustración en BirdAlbum"
                 >
               </div>
               <div class="species-tile-name">{{ sp.english_name }}</div>
@@ -85,12 +86,13 @@
       </b-card>
       <b-card fluid class="h-100 bg-light" v-if="!filtered_name">
         <h3>Lista roja de las aves del Ecuador</h3>
-        Por favor, seleccione una categoría.<br />
+        Por cada especie, se puede ver detalles, dando un click sobre la illustración.<br />
         <br />
         Los datos provienen de : 
         <a href="https://avesconservacion.org/wp-content/uploads/2021/11/1-LR-lista_roja_avesEC.pdf" target="_blank"><img src="https://multimedia20stg.blob.core.windows.net/post/post1732post1732Lista%20roja-min.png" width="300px" /></a><br />Freile, J. F., T. Santander G., G. Jiménez-Uzcátegui, L. Carrasco, D. F. Cisneros-Heredia, E. A. Guevara, M. Sánchez-Nivicela y B. A. Tinoco. (2019). <b>Lista roja de las aves del Ecuador.</b><br /> Ministerio del Ambiente, Aves y Conservación, Comité Ecuatoriano de Registros Ornitológicos, Fundación Charles Darwin, Universidad del Azuay, Red Aves Ecuador y Universidad San Francisco de Quito.
 <br /><br />
         Illustracions: <a href="https://birdalbum.com/" target="_blank">Bird Album</a>  (<a href="https://github.com/alchaincyf/huashu-bird-sticker" target="_blank">ver github</a>), CC BY 4.0<br />
+        Hay 1 illustración que falta (Lemon-bellied Tufted Flycatcher / Mitrephanes aurantiiventris)<br />
         Fotos : <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a><br /><br />
         No se incluyen especies de Preocupación Menor (LC) ni especies no evaluables (NE).
       </b-card>

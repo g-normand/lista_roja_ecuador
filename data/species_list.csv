@@ -1,6 +1,6 @@
 family,scientific_name,spanish_name,english_name,species_code,category,notes,ebird_picture,IUCN_status,IUCN_comment
-Anatidae ,Spatula cyanoptera borreroi,Cerceta Canela,Cinnamon Teal (Andean),https://ebird.org/species/cintea6,RE,"solo subespecie residente. En la lista, esta como Anas cyanoptera borreroi",,,IUCN update 2024
-Rallidae ,Fulica americana columbiana,Focha Americana,American Coot,https://ebird.org/species/y00475,RE,solo subespecie residente (no esta en eBird),https://macaulaylibrary.org/asset/191708561, IUCN_LC, IUCN update 2024
+Anatidae,Spatula cyanoptera borreroi,Cerceta Canela,Cinnamon Teal (Andean),https://ebird.org/species/cintea6,RE,"solo subespecie residente. En la lista, esta como Anas cyanoptera borreroi",,,IUCN update 2024
+Rallidae,Fulica americana columbiana,Focha Americana,American Coot,https://ebird.org/species/y00475,RE,solo subespecie residente (no esta en eBird),https://macaulaylibrary.org/asset/191708561, IUCN_LC, IUCN update 2024
 Passerellidae,Ammodramus savannarum, Sabanero Saltamontes, Grasshopper Sparrow, https://ebird.org/species/graspa,RE,,https://macaulaylibrary.org/asset/627231438, IUCN_LC, IUCN update 2024
 Cracidae ,Crax globulosa, Pavón (Paujil) Carunculado, Wattled Curassow, https://ebird.org/species/watcur1,CA-PE,,https://macaulaylibrary.org/asset/474241241, IUCN_EN, IUCN update 2024
 Trochilidae ,Eriocnemis godini, Zamarrito Gorgiturquesa, Turquoise-throated Puffleg, https://ebird.org/species/tutpuf1,CA-PE,,, IUCN_CR, IUCN update 2024
